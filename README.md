@@ -39,6 +39,10 @@ npm start
 
 Open [http://localhost:3000](http://localhost:3000) in your browser. No `npm install` is needed because the project has no external dependencies.
 
+## Try the browser demo
+
+The [GitHub Pages demo](https://imranhossainit.github.io/ielts-writing-practice-studio/public/) runs as a static site. Demo posts are stored only in the current browser's local storage. The local Node.js version is the one that saves published posts to `data/posts.json`.
+
 ## How data is stored
 
 - Published practice posts and editions are saved in `data/posts.json`.
