@@ -41,7 +41,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser. No `npm ins
 
 ## Try the browser demo
 
-The [GitHub Pages demo](https://imranhossainit.github.io/ielts-writing-practice-studio/public/) runs as a static site. Demo posts are stored only in the current browser's local storage. The local Node.js version is the one that saves published posts to `data/posts.json`.
+The [GitHub Pages demo](https://imranhossainit.github.io/ielts-writing-practice-studio/) runs as a static site. Demo posts are stored only in the current browser's local storage. The local Node.js version is the one that saves published posts to `data/posts.json`.
 
 ## How data is stored
 
