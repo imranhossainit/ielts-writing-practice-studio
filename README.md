@@ -16,16 +16,18 @@ I wanted a simple place to practise timed writing, keep earlier versions of an a
 - Up to three saved answer editions for each question
 - Edit or delete posts and individual editions, with a confirmation step before deletion
 - Title-based post URLs and a per-task practice list
-- Local JSON storage for saved posts; no account or third-party service required
+- Private per-account cloud storage on the hosted site, protected by database row-level security
+- Local JSON storage for the single-user Node.js version
 
 ## Built with
 
 - Node.js built-in HTTP server
 - Vanilla JavaScript
 - HTML and CSS
-- JSON file storage
+- JSON file storage for local use
+- Supabase Auth and Postgres Row Level Security for the hosted account version
 
-The app uses Node.js built-ins and has no third-party runtime dependencies.
+The Node.js version uses built-in modules only. The hosted version loads the Supabase JavaScript client from a CDN.
 
 ## Run locally
 
@@ -41,15 +43,16 @@ Open [http://localhost:3000](http://localhost:3000) in your browser. No `npm ins
 
 ## Try the browser demo
 
-The [GitHub Pages demo](https://imranhossainit.github.io/ielts-writing-practice-studio/) runs as a static site. Demo posts are stored only in the current browser's local storage. The local Node.js version is the one that saves published posts to `data/posts.json`.
+The [GitHub Pages app](https://imranhossainit.github.io/ielts-writing-practice-studio/) runs as a static site. Once configured, it uses Supabase Auth and row-level database policies for private per-account posts. See [`SUPABASE_SETUP.md`](SUPABASE_SETUP.md). The local Node.js version continues to save posts to `data/posts.json`.
 
 ## How data is stored
 
-- Published practice posts and editions are saved in `data/posts.json`.
+- In the local Node.js version, posts and editions are saved in `data/posts.json`.
+- On the hosted site, posts are saved in Supabase and protected by per-account database policies.
 - Unsubmitted question and answer drafts, the active timer, and the pane-width preference are kept in this browser's local storage.
 - Personal practice data is excluded from Git by `.gitignore`.
 
-This is a single-user local app. Its `localhost` post links work on the computer running the server; they are not public links. A hosted, multi-device version would need a deployed backend and persistent shared storage.
+The local Node.js app is single-user; its `localhost` post links work on the computer running the server. The public GitHub Pages app uses account-owned Supabase records after setup.
 
 ## Project structure
 
@@ -58,13 +61,21 @@ This is a single-user local app. Its `localhost` post links work on the computer
 ├── public/
 │   ├── app.js              # Page rendering, editor interactions, and browser drafts
 │   ├── index.html          # App shell
+│   ├── supabase-config.js  # Public Supabase URL and publishable key
 │   ├── styles.css          # Base visual styles
 │   └── styles-extra.css    # Exam workspace, responsive layout, and modal styles
+├── supabase/
+│   └── schema.sql          # Account-owned table and row-level security policies
 ├── data/                   # Created automatically for local JSON data
 ├── server.js               # Local HTTP server and post API
+├── SUPABASE_SETUP.md
 ├── package.json
 └── README.md
 ```
+
+## Account privacy
+
+The public site requires sign-in once Supabase is configured. Database row-level security scopes every post to its owner for reading, editing, and deleting. The browser uses only the Supabase publishable key; a service-role or secret key must never be placed in public files. See the [setup guide](SUPABASE_SETUP.md).
 
 ## Project status
 
