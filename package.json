@@ -1,0 +1,8 @@
+{
+  "name": "ielts-writing-practice-studio",
+  "version": "1.0.0",
+  "description": "A local-first IELTS Writing Task 1 and Task 2 practice app with timed sessions and saved answer editions",
+  "engines": { "node": ">=18" },
+  "keywords": ["ielts", "writing-practice", "exam-preparation", "nodejs", "local-first"],
+  "scripts": { "start": "node server.js" }
+}
