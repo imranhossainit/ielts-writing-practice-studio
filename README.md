@@ -8,6 +8,7 @@ A personal IELTS Writing practice app for practising Academic Writing Task 1 and
 
 - Separate libraries for Writing Task 1 and Writing Task 2
 - Side-by-side question and answer panels with a resizable divider
+- Question panel stays visible while scrolling through a long answer and stops before saved editions
 - 20-minute Task 1 timer and 40-minute Task 2 timer, each with a restart option
 - Live word count while writing
 - Automatic draft saving in the browser, including across page reloads
